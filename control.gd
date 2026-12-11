@@ -3,20 +3,44 @@ extends Control
 var bolt_strike = Database.makeMove('bolt_strike')
 var sacred_fire = Database.makeMove('sacred_fire')
 
-var zekrom = Database.makePokemon('zekrom', sacred_fire)
+var zekrom = Database.makePokemon('zekrom', sacred_fire, bolt_strike)
+var reshiram = Database.makePokemon('reshiram')
 var ho_oh = Database.makePokemon('ho_oh')
+var lugia = Database.makePokemon('lugia')
+
+var playerParty = Party.new(zekrom, reshiram)
+var enemyParty = Party.new(ho_oh, lugia)
+
+@onready var buttons = [$Button, $Button2, $Button3, $Button4]
+
+
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	$Label.text = str("Ho-Oh: " + str(ho_oh.currentHP)+"/"+str(ho_oh.HP))
-	$Label2.text = str("Zekrom: " + str(zekrom.currentHP)+"/"+str(zekrom.HP))
+	$Label.text = str(enemyParty.getActive().name+': ' + str(enemyParty.getActive().currentHP)+"/"+str(enemyParty.getActive().HP))
+	$Label2.text = str(playerParty.getActive().name+': ' + str(playerParty.getActive().currentHP)+"/"+str(playerParty.getActive().HP))
+	for button in range(buttons.size()):
+		var moveEquivalent = playerParty.getActive().moveset[button] if playerParty.getActive().moveset.size() > button else null
+		if moveEquivalent != null:
+			buttons[button].text = playerParty.getActive().moveset[button].name
+			buttons[button].pressed.connect(_on_move_selection.bind(playerParty.getActive().moveset[button]))
+		else:
+			buttons[button].hide()
 
-func _on_button_pressed() -> void:
-	if zekrom.isAlive() and ho_oh.isAlive():
-		playRound(zekrom, ho_oh, zekrom.moveset[0], ho_oh.moveset[0])
-	$Label.text = str("Ho-Oh: " + str(ho_oh.currentHP)+"/"+str(ho_oh.HP))
-	$Label2.text = str("Zekrom: " + str(zekrom.currentHP)+"/"+str(zekrom.HP))
-	
+func _on_move_selection(move: Move) -> void:
+	if playerParty.getActive().isAlive() and enemyParty.getActive().isAlive():
+		playRound(playerParty.getActive(), enemyParty.getActive(), move, enemyParty.getActive().moveset.pick_random())
+	$Label.text = str(enemyParty.getActive().name+': ' + str(enemyParty.getActive().currentHP)+"/"+str(enemyParty.getActive().HP))
+	$Label2.text = str(playerParty.getActive().name+': ' + str(playerParty.getActive().currentHP)+"/"+str(playerParty.getActive().HP))
+func refreshMoveButtons():
+	for button in range(buttons.size()):
+		buttons[button].show()
+		var moveEquivalent = playerParty.getActive().moveset[button] if playerParty.getActive().moveset.size() > button else null
+		if moveEquivalent != null:
+			buttons[button].text = playerParty.getActive().moveset[button].name
+			buttons[button].pressed.connect(_on_move_selection.bind(playerParty.getActive().moveset[button]))
+		else:
+			buttons[button].hide()
 func playRound(creature1, creature2, move1, move2):
 	var first
 	var second
@@ -56,9 +80,20 @@ func mixedDamageCalculation(attacker, defender, moveUsed, damageDealt, runDamage
 	damageDealt = floor(damageDealt*typeMultiplier*critical*roll)
 	if runDamage == true:
 		if randi_range(1,100) >moveUsed.accuracy:
-			print('It missed!')
+			logMessage(attacker.name+' missed with '+moveUsed.name+'!')
 			return
-		if critical == 1.5: print('Critical hit!')
-		print(attacker.name +' uses '+moveUsed.name)
+		logMessage(attacker.name +' uses '+moveUsed.name)
+		if typeMultiplier == 0: 
+			logMessage('It has no effect...')
+			return
+		if critical == 1.5: logMessage('Critical hit!')
+		if typeMultiplier == 0.25: logMessage("It's mostly ineffective...")
+		if typeMultiplier == 0.5: logMessage("It's not very effective...")
+		if typeMultiplier == 2.0: logMessage("It's super effective!")
+		if typeMultiplier == 4.0: logMessage("It's extremely effective!")
 		defender.takeDamage(damageDealt)
+		if defender.currentHP <= 0:
+			logMessage(defender.name+' has been knocked out!')
 	else: return damageDealt
+func logMessage(text:String):
+	$RichTextLabel.append_text(text + '\n')

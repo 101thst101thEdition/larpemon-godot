@@ -15,22 +15,48 @@ script = ExtResource("1_0fbet")
 
 [node name="Button" type="Button" parent="." unique_id=245317048]
 layout_mode = 0
-offset_left = 95.0
-offset_top = 23.0
-offset_right = 187.0
-offset_bottom = 110.0
+offset_left = 18.0
+offset_top = 153.0
+offset_right = 117.0
+offset_bottom = 182.0
+
+[node name="Button2" type="Button" parent="." unique_id=17430361]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 193.0
+offset_right = 117.0
+offset_bottom = 222.0
+
+[node name="Button3" type="Button" parent="." unique_id=462846103]
+layout_mode = 0
+offset_left = 128.0
+offset_top = 153.0
+offset_right = 227.0
+offset_bottom = 182.0
+
+[node name="Button4" type="Button" parent="." unique_id=909869017]
+layout_mode = 0
+offset_left = 127.0
+offset_top = 193.0
+offset_right = 226.0
+offset_bottom = 222.0
 
 [node name="Label" type="Label" parent="." unique_id=1495777420]
 layout_mode = 0
-offset_left = 227.0
-offset_top = 34.0
-offset_right = 565.0
-offset_bottom = 204.0
+offset_left = 192.0
+offset_top = 1.0
+offset_right = 388.0
+offset_bottom = 24.0
 label_settings = SubResource("LabelSettings_k7wnr")
 
 [node name="Label2" type="Label" parent="." unique_id=260394585]
 layout_mode = 0
-offset_right = 40.0
+offset_right = 197.0
 offset_bottom = 23.0
 
-[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=2101558569]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 55.0
+offset_right = 234.0
+offset_bottom = 146.0
