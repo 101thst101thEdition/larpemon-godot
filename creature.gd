@@ -11,6 +11,7 @@ var defense:int
 var specialAttack:int
 var specialDefense:int
 var speed:int
+var moveset = []
 
 func _init(p_name: String,p_type:String, p_hp:int, p_attack:int, p_defense:int, p_specialAttack:int, p_specialDefense:int, p_speed:int, p_type2 = '')-> void:
 	name = p_name

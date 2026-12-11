@@ -1,8 +1,11 @@
 extends Control
-var zekrom := Creature.new('Zekrom', 'electric',100, 150, 120, 120, 100, 90, 'dragon')
-var ho_oh := Creature.new('Ho-Oh', 'fire',106, 130, 90, 110, 154, 90, 'flying')
-var thunderbolt := Move.new('Thunderbolt','electric',80,100,'special')
-var sacred_fire := Move.new('Sacred Fire', 'fire', 100, 95, 'physical')
+
+var bolt_strike = Database.makeMove('bolt_strike')
+var sacred_fire = Database.makeMove('sacred_fire')
+
+var zekrom = Database.makePokemon('zekrom', sacred_fire)
+var ho_oh = Database.makePokemon('ho_oh')
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	$Label.text = str("Ho-Oh: " + str(ho_oh.currentHP)+"/"+str(ho_oh.HP))
@@ -10,7 +13,7 @@ func _ready() -> void:
 
 func _on_button_pressed() -> void:
 	if zekrom.isAlive() and ho_oh.isAlive():
-		playRound(zekrom, ho_oh, thunderbolt, sacred_fire)
+		playRound(zekrom, ho_oh, zekrom.moveset[0], ho_oh.moveset[0])
 	$Label.text = str("Ho-Oh: " + str(ho_oh.currentHP)+"/"+str(ho_oh.HP))
 	$Label2.text = str("Zekrom: " + str(zekrom.currentHP)+"/"+str(zekrom.HP))
 	
