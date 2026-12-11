@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://bniqo1m6nb6fi"]
+
+[ext_resource type="Script" uid="uid://3e55pm1b7imr" path="res://control.gd" id="1_0fbet"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_k7wnr"]
+
+[node name="Control" type="Control" unique_id=334556197]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_0fbet")
+
+[node name="Button" type="Button" parent="." unique_id=245317048]
+layout_mode = 0
+offset_left = 95.0
+offset_top = 23.0
+offset_right = 187.0
+offset_bottom = 110.0
+
+[node name="Label" type="Label" parent="." unique_id=1495777420]
+layout_mode = 0
+offset_left = 227.0
+offset_top = 34.0
+offset_right = 565.0
+offset_bottom = 204.0
+label_settings = SubResource("LabelSettings_k7wnr")
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
