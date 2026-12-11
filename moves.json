@@ -1,0 +1,10 @@
+{
+	"bolt_strike": {"name": "Bolt Strike", "type": "electric", "power": 130, "accuracy": 85, "category": "physical"},
+	"dragon_claw": {"name": "Dragon Claw", "type": "dragon", "power": 80, "accuracy": 100, "category": "physical"},
+	"blue_flare": {"name": "Blue Flare", "type": "fire", "power": 130, "accuracy": 85, "category": "special"},
+	"dragon_pulse": {"name": "Dragon Pulse", "type": "dragon", "power": 85, "accuracy": 100, "category": "special"},
+	"aeroblast": {"name": "Aeroblast", "type": "flying", "power": 100, "accuracy": 95, "category": "special"},
+	"psychic": {"name": "Psychic", "type": "psychic", "power": 90, "accuracy": 100, "category": "special"},
+	"sacred_fire": {"name": "Sacred Fire", "type": "fire", "power": 100, "accuracy": 95, "category": "physical"},
+	"brave_bird": {"name": "Brave Bird", "type": "flying", "power": 120, "accuracy": 100, "category": "physical"}
+}

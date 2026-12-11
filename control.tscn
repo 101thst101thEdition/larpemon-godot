@@ -28,4 +28,9 @@ offset_right = 565.0
 offset_bottom = 204.0
 label_settings = SubResource("LabelSettings_k7wnr")
 
+[node name="Label2" type="Label" parent="." unique_id=260394585]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
 [connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

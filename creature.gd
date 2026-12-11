@@ -26,7 +26,6 @@ func _init(p_name: String,p_type:String, p_hp:int, p_attack:int, p_defense:int, 
 
 func takeDamage(damageAmount:int):
 	currentHP -= damageAmount
-	print(damageAmount)
 	if currentHP < 0:
 		currentHP = 0
 func isAlive() -> bool:
