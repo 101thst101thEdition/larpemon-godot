@@ -17,19 +17,28 @@ var enemyParty = Party.new(ho_oh, lugia)
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	for creature in playerParty.members:
+		$SwitchMenu.add_item(creature.name)
+	$SwitchMenu.item_selected.connect(_on_switch_selected)
+	refreshSwitchMenu()
 	$Label.text = str(enemyParty.getActive().name+': ' + str(enemyParty.getActive().currentHP)+"/"+str(enemyParty.getActive().HP))
 	$Label2.text = str(playerParty.getActive().name+': ' + str(playerParty.getActive().currentHP)+"/"+str(playerParty.getActive().HP))
 	for button in range(buttons.size()):
 		var moveEquivalent = playerParty.getActive().moveset[button] if playerParty.getActive().moveset.size() > button else null
 		if moveEquivalent != null:
 			buttons[button].text = playerParty.getActive().moveset[button].name
-			buttons[button].pressed.connect(_on_move_selection.bind(playerParty.getActive().moveset[button]))
+			buttons[button].pressed.connect(_on_move_selection.bind(button))
 		else:
 			buttons[button].hide()
-
-func _on_move_selection(move: Move) -> void:
+func refreshSwitchMenu():
+	for i in range(playerParty.members.size()):
+		var cantPick = i == playerParty.activeIndex or not playerParty.members[i].isAlive()
+		$SwitchMenu.set_item_disabled(i, cantPick)
+	$SwitchMenu.select(playerParty.activeIndex)
+func _on_move_selection(index:int) -> void:
 	if playerParty.getActive().isAlive() and enemyParty.getActive().isAlive():
-		playRound(playerParty.getActive(), enemyParty.getActive(), move, enemyParty.getActive().moveset.pick_random())
+		playRound(playerParty.getActive(), enemyParty.getActive(), playerParty.getActive().moveset[index], enemyParty.getActive().moveset.pick_random())
+	handleFaints()
 	$Label.text = str(enemyParty.getActive().name+': ' + str(enemyParty.getActive().currentHP)+"/"+str(enemyParty.getActive().HP))
 	$Label2.text = str(playerParty.getActive().name+': ' + str(playerParty.getActive().currentHP)+"/"+str(playerParty.getActive().HP))
 func refreshMoveButtons():
@@ -38,7 +47,6 @@ func refreshMoveButtons():
 		var moveEquivalent = playerParty.getActive().moveset[button] if playerParty.getActive().moveset.size() > button else null
 		if moveEquivalent != null:
 			buttons[button].text = playerParty.getActive().moveset[button].name
-			buttons[button].pressed.connect(_on_move_selection.bind(playerParty.getActive().moveset[button]))
 		else:
 			buttons[button].hide()
 func playRound(creature1, creature2, move1, move2):
@@ -97,3 +105,25 @@ func mixedDamageCalculation(attacker, defender, moveUsed, damageDealt, runDamage
 	else: return damageDealt
 func logMessage(text:String):
 	$RichTextLabel.append_text(text + '\n')
+func _on_switch_selected(index: int) -> void:
+	if not playerParty.switchTo(index):
+		return
+	refreshMoveButtons()
+	var enemy = enemyParty.getActive()
+	damageCalculation(enemy, playerParty.getActive(), enemy.moveset.pick_random())
+	handleFaints()
+	refreshSwitchMenu()
+func handleFaints():
+	if not enemyParty.getActive().isAlive():
+		if not enemyParty.switchToNextAlive():
+			endBattle("You win!")
+	if not playerParty.getActive().isAlive():
+		if playerParty.switchToNextAlive():
+			refreshMoveButtons()
+		else:
+			endBattle("You lose!")
+func endBattle(message: String):
+	logMessage(message)
+	for button in buttons:
+		button.disabled = true
+	$SwitchMenu.disabled = true

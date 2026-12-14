@@ -19,3 +19,8 @@ func switchTo(index) -> bool:
 		activeIndex = index
 		return true
 	return false
+func switchToNextAlive() -> bool:
+	for i in range(members.size()):
+		if switchTo(i):
+			return true
+	return false
