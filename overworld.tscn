@@ -1,13 +1,27 @@
-[gd_scene format=3 uid="uid://da0a03io124e6"]
+[gd_scene format=4 uid="uid://da0a03io124e6"]
 
+[ext_resource type="Texture2D" uid="uid://b1o8faocog2np" path="res://Grass.png" id="1_824ie"]
 [ext_resource type="PackedScene" uid="uid://d2qdrs4xgeirx" path="res://tall_grass.tscn" id="1_nyb65"]
 [ext_resource type="PackedScene" uid="uid://tohiunv8dbxf" path="res://player.tscn" id="1_v726c"]
 [ext_resource type="Script" uid="uid://b4jcyhnqu5hw4" path="res://player.gd" id="2_nyb65"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_pbfsw"]
+texture = ExtResource("1_824ie")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_pylmc"]
+tile_size = Vector2i(32, 32)
+sources/0 = SubResource("TileSetAtlasSource_pbfsw")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_v726c"]
 size = Vector2(64, 192)
 
 [node name="Overworld" type="Node2D" unique_id=548192136]
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=323679879]
+tile_map_data = PackedByteArray("AAAHAAIAAAAAAAAAAAAGAAIAAAAAAAAAAAAGAAMAAAAAAAAAAAAHAAMAAAAAAAAAAAAIAAMAAAAAAAAAAAAIAAIAAAAAAAAAAAAJAAIAAAAAAAAAAAAJAAMAAAAAAAAAAAAJAAQAAAAAAAAAAAAJAAUAAAAAAAAAAAAIAAUAAAAAAAAAAAAIAAQAAAAAAAAAAAAHAAQAAAAAAAAAAAAGAAQAAAAAAAAAAAAGAAUAAAAAAAAAAAAHAAUAAAAAAAAAAAA=")
+tile_set = SubResource("TileSet_pylmc")
 
 [node name="TallGrass" parent="." unique_id=528772848 instance=ExtResource("1_nyb65")]
 position = Vector2(240, 80)
@@ -21,10 +35,6 @@ position = Vector2(240, 112)
 [node name="TallGrass4" parent="." unique_id=1576276851 instance=ExtResource("1_nyb65")]
 position = Vector2(272, 112)
 
-[node name="Player" parent="." unique_id=1653322730 instance=ExtResource("1_v726c")]
-position = Vector2(300, 200)
-script = ExtResource("2_nyb65")
-
 [node name="Wall" type="StaticBody2D" parent="." unique_id=1929286365]
 position = Vector2(512, 192)
 
@@ -36,3 +46,7 @@ offset_bottom = 96.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Wall" unique_id=1045009289]
 shape = SubResource("RectangleShape2D_v726c")
+
+[node name="Player" parent="." unique_id=1653322730 instance=ExtResource("1_v726c")]
+position = Vector2(300, 200)
+script = ExtResource("2_nyb65")
