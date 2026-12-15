@@ -136,6 +136,6 @@ func endBattle(message: String):
 		button.disabled = true
 	$SwitchMenu.disabled = true
 func updateLabels():
-	$Label.text = str(enemyParty.getActive().name+' ['+str(enemyParty.getActive().level)+'] '+': ' + str(enemyParty.getActive().currentHP)+"/"+str(enemyParty.getActive().realStats['hp']))
-	$Label2.text = str(playerParty.getActive().name+' ['+str(playerParty.getActive().level)+'] '+': ' + str(playerParty.getActive().currentHP)+"/"+str(playerParty.getActive().realStats['hp']))
+	$Label.text = str(enemyParty.getActive().name+' [Lvl '+str(enemyParty.getActive().level)+'] '+': ' + str(enemyParty.getActive().currentHP)+"/"+str(enemyParty.getActive().realStats['hp']))
+	$Label2.text = str(playerParty.getActive().name+' [Lvl '+str(playerParty.getActive().level)+'] '+': ' + str(playerParty.getActive().currentHP)+"/"+str(playerParty.getActive().realStats['hp']))
 	
