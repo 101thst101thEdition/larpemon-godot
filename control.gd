@@ -3,13 +3,12 @@ extends Control
 var bolt_strike = Database.makeMove('bolt_strike')
 var sacred_fire = Database.makeMove('sacred_fire')
 
-var zekrom = Database.makePokemon('zekrom', sacred_fire, bolt_strike)
-var reshiram = Database.makePokemon('reshiram')
 var ho_oh = Database.makePokemon('ho_oh')
 var lugia = Database.makePokemon('lugia')
 
-var playerParty = Party.new(zekrom, reshiram)
+var playerParty = GameState.playerParty
 var enemyParty = Party.new(ho_oh, lugia)
+
 
 @onready var buttons = [$Button, $Button2, $Button3, $Button4]
 
@@ -131,10 +130,7 @@ func handleFaints():
 	updateLabels()
 	refreshSwitchMenu()
 func endBattle(message: String):
-	logMessage(message)
-	for button in buttons:
-		button.disabled = true
-	$SwitchMenu.disabled = true
+	get_tree().change_scene_to_file("res://overworld.tscn")
 func updateLabels():
 	$Label.text = str(enemyParty.getActive().name+' [Lvl '+str(enemyParty.getActive().level)+'] '+': ' + str(enemyParty.getActive().currentHP)+"/"+str(enemyParty.getActive().realStats['hp']))
 	$Label2.text = str(playerParty.getActive().name+' [Lvl '+str(playerParty.getActive().level)+'] '+': ' + str(playerParty.getActive().currentHP)+"/"+str(playerParty.getActive().realStats['hp']))

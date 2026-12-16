@@ -24,3 +24,7 @@ func switchToNextAlive() -> bool:
 		if switchTo(i):
 			return true
 	return false
+func heal():
+	for i in members:
+		activeIndex = 0
+		i.currentHP = i.realStats['hp']

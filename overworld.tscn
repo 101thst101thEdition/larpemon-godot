@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://d2qdrs4xgeirx" path="res://tall_grass.tscn" id="1_nyb65"]
 [ext_resource type="PackedScene" uid="uid://tohiunv8dbxf" path="res://player.tscn" id="1_v726c"]
 [ext_resource type="Script" uid="uid://b4jcyhnqu5hw4" path="res://player.gd" id="2_nyb65"]
+[ext_resource type="PackedScene" uid="uid://c5j23evswvg5i" path="res://nurse.tscn" id="5_omswd"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_pbfsw"]
 texture = ExtResource("1_824ie")
@@ -50,3 +51,6 @@ shape = SubResource("RectangleShape2D_v726c")
 [node name="Player" parent="." unique_id=1653322730 instance=ExtResource("1_v726c")]
 position = Vector2(300, 200)
 script = ExtResource("2_nyb65")
+
+[node name="StaticBody2D" parent="." unique_id=356561641 instance=ExtResource("5_omswd")]
+position = Vector2(336, 80)

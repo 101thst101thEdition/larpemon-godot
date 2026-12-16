@@ -151,3 +151,11 @@ scale = Vector2(0.9, 0.9)
 sprite_frames = SubResource("SpriteFrames_n7ghd")
 animation = &"walk_up"
 frame_progress = 0.74117935
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1891173982]
+zoom = Vector2(2, 2)
+position_smoothing_enabled = true
+position_smoothing_speed = 8.0
+
+[node name="RayCast2D" type="RayCast2D" parent="." unique_id=1166631222]
+target_position = Vector2(0, 32)
