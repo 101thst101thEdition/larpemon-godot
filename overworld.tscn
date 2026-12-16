@@ -48,9 +48,9 @@ offset_bottom = 96.0
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Wall" unique_id=1045009289]
 shape = SubResource("RectangleShape2D_v726c")
 
+[node name="StaticBody2D" parent="." unique_id=356561641 instance=ExtResource("5_omswd")]
+position = Vector2(336, 80)
+
 [node name="Player" parent="." unique_id=1653322730 instance=ExtResource("1_v726c")]
 position = Vector2(300, 200)
 script = ExtResource("2_nyb65")
-
-[node name="StaticBody2D" parent="." unique_id=356561641 instance=ExtResource("5_omswd")]
-position = Vector2(336, 80)

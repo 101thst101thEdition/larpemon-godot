@@ -38,7 +38,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		held.append('move_down')
 	if event.is_action_released('move_down'): held.erase('move_down')
 	
-	if event.is_action_pressed("interact"):
+	if event.is_action_pressed("interact") and Textbox.open == false:
 		ray.target_position = facing * TILE
 		ray.force_raycast_update()
 		if ray.is_colliding():
@@ -47,7 +47,7 @@ func _unhandled_input(event: InputEvent) -> void:
 				thing.interact()
 
 func _physics_process(delta):
-	if position == target and held.is_empty() == false:
+	if position == target and held.is_empty() == false and Textbox.open == false:
 		var direction = Vector2.ZERO
 		if held.back() == "move_left":
 			direction = Vector2.LEFT

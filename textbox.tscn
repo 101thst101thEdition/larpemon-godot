@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://kchsmwr8u44y"]
+
+[ext_resource type="Script" uid="uid://ksl05u6f7bh1" path="res://text_box.gd" id="1_vng66"]
+
+[node name="TextBox" type="CanvasLayer" unique_id=286431639]
+script = ExtResource("1_vng66")
+
+[node name="Panel" type="Panel" parent="." unique_id=799243487]
+custom_minimum_size = Vector2(0, 80)
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -80.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Label" type="Label" parent="Panel" unique_id=2121822167]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+autowrap_mode = 2
