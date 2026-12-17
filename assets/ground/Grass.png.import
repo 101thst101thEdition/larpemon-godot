@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dm48senyhlb3e"
-path="res://.godot/imported/NPC_115_Nurse_2.png-36c9bca067f5a6842ebf3979676a475c.ctex"
+uid="uid://dmlqof0u7cxxc"
+path="res://.godot/imported/Grass.png-136390fa61cfd2577155a51d99f04db4.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://NPC_115_Nurse_2.png"
-dest_files=["res://.godot/imported/NPC_115_Nurse_2.png-36c9bca067f5a6842ebf3979676a475c.ctex"]
+source_file="res://assets/ground/Grass.png"
+dest_files=["res://.godot/imported/Grass.png-136390fa61cfd2577155a51d99f04db4.ctex"]
 
 [params]
 

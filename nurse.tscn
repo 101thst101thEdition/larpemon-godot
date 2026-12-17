@@ -1,24 +1,24 @@
 [gd_scene format=3 uid="uid://c5j23evswvg5i"]
 
 [ext_resource type="Script" uid="uid://bgotu8gnh2rkr" path="res://nurse.gd" id="1_3b7is"]
-[ext_resource type="Texture2D" uid="uid://dm48senyhlb3e" path="res://NPC_115_Nurse_2.png" id="1_bs5tb"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_3b7is"]
-atlas = ExtResource("1_bs5tb")
-region = Rect2(0, 0, 64, 64)
+[ext_resource type="Texture2D" uid="uid://bqt6l22id71ys" path="res://assets/spriteSheets/NPC_115_Nurse_2.png" id="2_3b7is"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qjxps"]
-atlas = ExtResource("1_bs5tb")
+atlas = ExtResource("2_3b7is")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2057c"]
+atlas = ExtResource("2_3b7is")
 region = Rect2(64, 0, 64, 64)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_2057c"]
 animations = [{
 "frames": [{
-"duration": 23.0,
-"texture": SubResource("AtlasTexture_3b7is")
-}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_qjxps")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2057c")
 }],
 "loop": 1,
 "name": &"default",

@@ -1,13 +1,13 @@
 [gd_scene format=4 uid="uid://da0a03io124e6"]
 
-[ext_resource type="Texture2D" uid="uid://b1o8faocog2np" path="res://Grass.png" id="1_824ie"]
 [ext_resource type="PackedScene" uid="uid://d2qdrs4xgeirx" path="res://tall_grass.tscn" id="1_nyb65"]
+[ext_resource type="Texture2D" uid="uid://dmlqof0u7cxxc" path="res://assets/ground/Grass.png" id="1_omswd"]
 [ext_resource type="PackedScene" uid="uid://tohiunv8dbxf" path="res://player.tscn" id="1_v726c"]
 [ext_resource type="Script" uid="uid://b4jcyhnqu5hw4" path="res://player.gd" id="2_nyb65"]
 [ext_resource type="PackedScene" uid="uid://c5j23evswvg5i" path="res://nurse.tscn" id="5_omswd"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_pbfsw"]
-texture = ExtResource("1_824ie")
+texture = ExtResource("1_omswd")
 texture_region_size = Vector2i(32, 32)
 0:0/0 = 0
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b1o8faocog2np"
-path="res://.godot/imported/Grass.png-ff92a3c9a7a270cd183ab32eca376733.ctex"
+uid="uid://jfjel42pcu6m"
+path="res://.godot/imported/NPC_199_Lucas.png-3d023a04ef80687b5e17168fa5b05912.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Grass.png"
-dest_files=["res://.godot/imported/Grass.png-ff92a3c9a7a270cd183ab32eca376733.ctex"]
+source_file="res://assets/spriteSheets/NPC_199_Lucas.png"
+dest_files=["res://.godot/imported/NPC_199_Lucas.png-3d023a04ef80687b5e17168fa5b05912.ctex"]
 
 [params]
 
