@@ -3,11 +3,8 @@ extends Control
 var bolt_strike = Database.makeMove('bolt_strike')
 var sacred_fire = Database.makeMove('sacred_fire')
 
-var ho_oh = Database.makePokemon('ho_oh')
-var lugia = Database.makePokemon('lugia')
-
 var playerParty = GameState.playerParty
-var enemyParty = Party.new(ho_oh, lugia)
+var enemyParty = Party.new(Database.makeWild(GameState.wild_species,GameState.wild_level))
 
 
 @onready var buttons = [$Button, $Button2, $Button3, $Button4]
