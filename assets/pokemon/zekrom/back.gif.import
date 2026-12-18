@@ -1,0 +1,15 @@
+[remap]
+
+importer="import_gif_to_sprite_frames"
+type="SpriteFrames"
+uid="uid://b4cd04hfvdfd0"
+path="res://.godot/imported/back.gif-c4b0d5b5fc8dcb4fc211d4cef25322a9.tres"
+
+[deps]
+
+source_file="res://assets/pokemon/zekrom/back.gif"
+dest_files=["res://.godot/imported/back.gif-c4b0d5b5fc8dcb4fc211d4cef25322a9.tres"]
+
+[params]
+
+frames_per_second=30

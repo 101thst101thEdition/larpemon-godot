@@ -107,9 +107,14 @@ func updateLabels():
 	%EnemyName.text = enemy.name + '   Lv ' + str(enemy.level)
 	%PlayerName.text = player.name + '   Lv ' + str(player.level)
 	%PlayerHPText.text = str(player.currentHP) + ' / ' + str(player.realStats['hp'])
+	$EnemyPokesprite.sprite_frames = load("res://assets/pokemon/"+enemy.filePath+'/front.gif')
+	$EnemyPokesprite.play()
+	$PlayerPokesprite.sprite_frames = load('res://assets/pokemon/'+player.filePath+'/back.gif')
+	$PlayerPokesprite.play()
 	updateBar(%EnemyHP, enemy)
 	updateBar(%PlayerHP, player)
 	updateXPBar(%PlayerXP, player)
+	
 
 func logMessage(text: String):
 	%Log.append_text(text + '\n')

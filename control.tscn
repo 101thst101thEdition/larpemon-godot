@@ -4,8 +4,6 @@
 
 [sub_resource type="LabelSettings" id="LabelSettings_k7wnr"]
 
-[sub_resource type="SpriteFrames" id="SpriteFrames_0fbet"]
-
 [node name="Control" type="Control" unique_id=334556197]
 layout_mode = 3
 anchors_preset = 15
@@ -119,5 +117,11 @@ layout_mode = 2
 [node name="Button4" type="Button" parent="BottomBar/MovePanel/MoveGrid" unique_id=909869017]
 layout_mode = 2
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1892919332]
-sprite_frames = SubResource("SpriteFrames_0fbet")
+[node name="PlayerPokesprite" type="AnimatedSprite2D" parent="." unique_id=1892919332]
+position = Vector2(433, 410)
+scale = Vector2(1.5, 1.5)
+animation = &"gif"
+autoplay = "gif"
+
+[node name="EnemyPokesprite" type="AnimatedSprite2D" parent="." unique_id=1493710293]
+position = Vector2(799, 106)

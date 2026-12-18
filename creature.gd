@@ -1,6 +1,7 @@
 class_name Creature
 extends RefCounted
 
+var filePath: String
 var name: String
 var type: String
 var type2: String
@@ -13,7 +14,8 @@ var baseExperience: int
 var growthRate: String
 var currentExperience: int
 
-func _init(p_name: String,p_type:String, p_hp:int, p_attack:int, p_defense:int, p_specialAttack:int, p_specialDefense:int, p_speed:int, p_level: int, p_baseExperience:int,p_growthRate: String, p_type2 = '')-> void:
+func _init(p_filePath:String, p_name: String,p_type:String, p_hp:int, p_attack:int, p_defense:int, p_specialAttack:int, p_specialDefense:int, p_speed:int, p_level: int, p_baseExperience:int,p_growthRate: String, p_type2 = '')-> void:
+	filePath = p_filePath
 	name = p_name
 	type = p_type
 	type2 = p_type2

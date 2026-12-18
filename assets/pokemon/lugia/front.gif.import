@@ -1,0 +1,15 @@
+[remap]
+
+importer="import_gif_to_sprite_frames"
+type="SpriteFrames"
+uid="uid://cwcrhobq051pg"
+path="res://.godot/imported/front.gif-0a1710747709d4300bfdf3f972dc6b14.tres"
+
+[deps]
+
+source_file="res://assets/pokemon/lugia/front.gif"
+dest_files=["res://.godot/imported/front.gif-0a1710747709d4300bfdf3f972dc6b14.tres"]
+
+[params]
+
+frames_per_second=30

@@ -1,0 +1,15 @@
+[remap]
+
+importer="import_gif_to_sprite_frames"
+type="SpriteFrames"
+uid="uid://yentl48iwuqf"
+path="res://.godot/imported/front.gif-1680ea2d02ec20cb64a55bae69299f81.tres"
+
+[deps]
+
+source_file="res://assets/pokemon/starly/front.gif"
+dest_files=["res://.godot/imported/front.gif-1680ea2d02ec20cb64a55bae69299f81.tres"]
+
+[params]
+
+frames_per_second=30

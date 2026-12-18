@@ -22,6 +22,10 @@ position = Vector2(0, 4)
 tile_map_data = PackedByteArray("AAD8/wIAAgAAAAAAAAD9/wIAAgAAAAAAAAD+/wIAAgAAAAAAAAD+/wMAAgAAAAAAAAD//wMAAgAAAAAAAAD9/wMAAgAAAAAAAAD//wIAAgAAAAAAAAAAAAMAAgAAAAAAAAAAAAIAAgAAAAAAAAD+/wQAAgAAAAAAAAD9/wQAAgAAAAAAAAA=")
 tile_set = ExtResource("1_824ie")
 script = ExtResource("3_87uyu")
+spawnTable = {
+"lugia": 40,
+"starly": 120
+}
 
 [node name="StaticBody2D" parent="." unique_id=356561641 instance=ExtResource("5_omswd")]
 position = Vector2(336, 80)

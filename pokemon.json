@@ -30,5 +30,99 @@
 		"specialAttack": 110, "specialDefense": 154, "speed": 90,
 		"moves": ["sacred_fire", "brave_bird"],
 		"baseExp": 306, "growthRate":"slow"
-	}
+	},
+	"starly": {
+	"name": "Starly",
+	"types": [
+	  "normal",
+      "flying"
+	],
+	"hp": 40,
+	"attack": 55,
+	"defense": 30,
+	"specialAttack": 30,
+	"specialDefense": 30,
+	"speed": 60,
+	"moves": [
+	  "tackle",
+	  "quick_attack",
+      "wing_attack"
+	],
+	"baseExp": 49,
+	"growthRate": "medium-slow"
+  },
+  "yungoos": {
+	"name": "Yungoos",
+	"types": [
+      "normal"
+	],
+	"hp": 48,
+	"attack": 70,
+	"defense": 30,
+	"specialAttack": 30,
+	"specialDefense": 30,
+	"speed": 45,
+	"moves": [
+	  "tackle",
+      "bite"
+	],
+	"baseExp": 51,
+	"growthRate": "medium-fast"
+  },
+  "scatterbug": {
+	"name": "Scatterbug",
+	"types": [
+      "bug"
+	],
+	"hp": 38,
+	"attack": 35,
+	"defense": 40,
+	"specialAttack": 27,
+	"specialDefense": 25,
+	"speed": 35,
+	"moves": [
+	  "tackle",
+      "struggle_bug"
+	],
+	"baseExp": 40,
+	"growthRate": "medium-slow"
+  },
+  "spinarak": {
+	"name": "Spinarak",
+	"types": [
+	  "bug",
+      "poison"
+	],
+	"hp": 40,
+	"attack": 60,
+	"defense": 40,
+	"specialAttack": 40,
+	"specialDefense": 40,
+	"speed": 30,
+	"moves": [
+	  "poison_sting",
+      "bug_bite"
+	],
+	"baseExp": 50,
+	"growthRate": "medium-fast"
+  },
+  "pawmo": {
+	"name": "Pawmo",
+	"types": [
+	  "electric",
+      "fighting"
+	],
+	"hp": 50,
+	"attack": 75,
+	"defense": 60,
+	"specialAttack": 40,
+	"specialDefense": 50,
+	"speed": 75,
+	"moves": [
+	  "thunder_shock",
+      "arm_thrust"
+	],
+	"baseExp": 123,
+	"growthRate": "medium-slow"
+  }
 }
