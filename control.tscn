@@ -4,6 +4,8 @@
 
 [sub_resource type="LabelSettings" id="LabelSettings_k7wnr"]
 
+[sub_resource type="SpriteFrames" id="SpriteFrames_0fbet"]
+
 [node name="Control" type="Control" unique_id=334556197]
 layout_mode = 3
 anchors_preset = 15
@@ -13,57 +15,109 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_0fbet")
 
-[node name="Button" type="Button" parent="." unique_id=245317048]
-layout_mode = 0
-offset_left = 18.0
-offset_top = 233.0
-offset_right = 117.0
-offset_bottom = 262.0
-
-[node name="Button2" type="Button" parent="." unique_id=17430361]
-layout_mode = 0
-offset_left = 18.0
-offset_top = 273.0
-offset_right = 117.0
-offset_bottom = 302.0
-
-[node name="Button3" type="Button" parent="." unique_id=462846103]
-layout_mode = 0
-offset_left = 128.0
-offset_top = 233.0
-offset_right = 227.0
-offset_bottom = 262.0
-
-[node name="Button4" type="Button" parent="." unique_id=909869017]
-layout_mode = 0
-offset_left = 127.0
-offset_top = 273.0
-offset_right = 226.0
-offset_bottom = 302.0
-
-[node name="Label" type="Label" parent="." unique_id=1495777420]
-layout_mode = 0
-offset_left = 192.0
-offset_top = 1.0
-offset_right = 388.0
-offset_bottom = 24.0
-label_settings = SubResource("LabelSettings_k7wnr")
-
-[node name="Label2" type="Label" parent="." unique_id=260394585]
-layout_mode = 0
-offset_right = 197.0
-offset_bottom = 23.0
-
-[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=2101558569]
-layout_mode = 0
-offset_left = 14.0
-offset_top = 55.0
-offset_right = 353.0
-offset_bottom = 222.0
-
 [node name="SwitchMenu" type="OptionButton" parent="." unique_id=1194783781]
 layout_mode = 0
 offset_left = 306.0
 offset_top = 293.0
 offset_right = 407.0
 offset_bottom = 313.0
+
+[node name="EnemyPanel" type="PanelContainer" parent="." unique_id=454469054]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_bottom = 54.0
+grow_horizontal = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="EnemyPanel" unique_id=907135609]
+layout_mode = 2
+
+[node name="EnemyName" type="Label" parent="EnemyPanel/VBoxContainer" unique_id=122324763]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="EnemyHP" type="ProgressBar" parent="EnemyPanel/VBoxContainer" unique_id=1779827075]
+unique_name_in_owner = true
+layout_mode = 2
+show_percentage = false
+
+[node name="PlayerPanel" type="PanelContainer" parent="." unique_id=878202348]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -56.0
+offset_right = 40.0
+offset_bottom = 56.0
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PlayerPanel" unique_id=1212247080]
+layout_mode = 2
+
+[node name="PlayerName" type="Label" parent="PlayerPanel/VBoxContainer" unique_id=1495777420]
+unique_name_in_owner = true
+layout_mode = 2
+label_settings = SubResource("LabelSettings_k7wnr")
+
+[node name="PlayerHP" type="ProgressBar" parent="PlayerPanel/VBoxContainer" unique_id=2020976832]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(220, 6)
+layout_mode = 2
+show_percentage = false
+
+[node name="PlayerHPText" type="Label" parent="PlayerPanel/VBoxContainer" unique_id=260394585]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="PlayerXP" type="ProgressBar" parent="PlayerPanel/VBoxContainer" unique_id=816222770]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(220, 6)
+layout_mode = 2
+show_percentage = false
+
+[node name="BottomBar" type="HBoxContainer" parent="." unique_id=606676970]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -44.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="LogPanel" type="PanelContainer" parent="BottomBar" unique_id=1552969378]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 2.0
+
+[node name="Log" type="RichTextLabel" parent="BottomBar/LogPanel" unique_id=2101558569]
+unique_name_in_owner = true
+layout_mode = 2
+scroll_following = true
+
+[node name="MovePanel" type="PanelContainer" parent="BottomBar" unique_id=187967309]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="MoveGrid" type="GridContainer" parent="BottomBar/MovePanel" unique_id=2047925668]
+unique_name_in_owner = true
+layout_mode = 2
+columns = 2
+
+[node name="Button" type="Button" parent="BottomBar/MovePanel/MoveGrid" unique_id=245317048]
+layout_mode = 2
+
+[node name="Button2" type="Button" parent="BottomBar/MovePanel/MoveGrid" unique_id=17430361]
+layout_mode = 2
+
+[node name="Button3" type="Button" parent="BottomBar/MovePanel/MoveGrid" unique_id=462846103]
+layout_mode = 2
+
+[node name="Button4" type="Button" parent="BottomBar/MovePanel/MoveGrid" unique_id=909869017]
+layout_mode = 2
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1892919332]
+sprite_frames = SubResource("SpriteFrames_0fbet")

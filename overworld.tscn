@@ -1,52 +1,27 @@
 [gd_scene format=4 uid="uid://da0a03io124e6"]
 
-[ext_resource type="PackedScene" uid="uid://d2qdrs4xgeirx" path="res://tall_grass.tscn" id="1_nyb65"]
-[ext_resource type="Texture2D" uid="uid://dmlqof0u7cxxc" path="res://assets/ground/Grass.png" id="1_omswd"]
+[ext_resource type="TileSet" uid="uid://uss52cmdtin3" path="res://assets/spriteSheets/outsideTileset.tres" id="1_824ie"]
+[ext_resource type="Script" uid="uid://bsvuwx4jo4qgq" path="res://overworld.gd" id="1_m4qw5"]
 [ext_resource type="PackedScene" uid="uid://tohiunv8dbxf" path="res://player.tscn" id="1_v726c"]
 [ext_resource type="Script" uid="uid://b4jcyhnqu5hw4" path="res://player.gd" id="2_nyb65"]
+[ext_resource type="Script" uid="uid://bttcekxmdg3f3" path="res://grass_layer.gd" id="3_87uyu"]
 [ext_resource type="PackedScene" uid="uid://c5j23evswvg5i" path="res://nurse.tscn" id="5_omswd"]
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_pbfsw"]
-texture = ExtResource("1_omswd")
-texture_region_size = Vector2i(32, 32)
-0:0/0 = 0
-
-[sub_resource type="TileSet" id="TileSet_pylmc"]
-tile_size = Vector2i(32, 32)
-sources/0 = SubResource("TileSetAtlasSource_pbfsw")
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_v726c"]
-size = Vector2(64, 192)
-
 [node name="Overworld" type="Node2D" unique_id=548192136]
+y_sort_enabled = true
+script = ExtResource("1_m4qw5")
 
-[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=323679879]
-tile_map_data = PackedByteArray("AAAHAAIAAAAAAAAAAAAGAAIAAAAAAAAAAAAGAAMAAAAAAAAAAAAHAAMAAAAAAAAAAAAIAAMAAAAAAAAAAAAIAAIAAAAAAAAAAAAJAAIAAAAAAAAAAAAJAAMAAAAAAAAAAAAJAAQAAAAAAAAAAAAJAAUAAAAAAAAAAAAIAAUAAAAAAAAAAAAIAAQAAAAAAAAAAAAHAAQAAAAAAAAAAAAGAAQAAAAAAAAAAAAGAAUAAAAAAAAAAAAHAAUAAAAAAAAAAAA=")
-tile_set = SubResource("TileSet_pylmc")
+[node name="Ground" type="TileMapLayer" parent="." unique_id=323679879]
+z_index = -1
+tile_map_data = PackedByteArray("AAAHAAIAAAAAAAAAAAAGAAMAAAAAAAAAAAAHAAMAAAAAAAAAAAAIAAMAAAAAAAAAAAAIAAIAAAAAAAAAAAAJAAIAAAAAAAAAAAAJAAMAAAAAAAAAAAAJAAQAAAAAAAAAAAAJAAUAAAAAAAAAAAAIAAUAAAAAAAAAAAAIAAQAAAAAAAAAAAAHAAQAAAAAAAAAAAAGAAQAAAAAAAAAAAAGAAUAAAAAAAAAAAAHAAUAAAAAAAAAAAAFAAEAAQAEAAEAAAAEAAEAAQACAAMAAAADAAEAAQACAAMAAAACAAEAAQACAAMAAAABAAEAAQACAAMAAAAAAAEAAQABAAMAAAD//wEAAQABAAMAAAAFAAIAAQAAAAMAAAAGAAIAAQADAAMAAAAGAAEAAQADAAEAAAAGAAAAAQADAAAAAAAFAAAAAQACAAAAAAAEAAAAAQACAAAAAAADAAAAAQACAAAAAAACAAAAAQACAAAAAAABAAAAAQACAAAAAAAAAAAAAQACAAAAAAD//wAAAQACAAAAAAD+/wAAAQACAAAAAAD+/wEAAQABAAMAAAD9/wEAAQABAAMAAAD8/wEAAQABAAMAAAAFAAMAAAAAAAAAAAAFAAQAAAAAAAAAAAAEAAQAAAAAAAAAAAAEAAMAAAAAAAAAAAAEAAIAAAAAAAAAAAADAAMAAAAAAAAAAAACAAMAAAAAAAAAAAD8/wIAAAAAAAAAAAD8/wMAAAAAAAAAAAD8/wQAAAAAAAAAAAD8/wUAAAAAAAAAAAD9/wIAAAAAAAAAAAD9/wMAAAAAAAAAAAD9/wQAAAAAAAAAAAD9/wUAAAAAAAAAAAD+/wIAAAAAAAAAAAD+/wMAAAAAAAAAAAD+/wQAAAAAAAAAAAD+/wUAAAAAAAAAAAD//wIAAAAAAAAAAAD//wMAAAAAAAAAAAD//wQAAAAAAAAAAAD//wUAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAUAAAAAAAAAAAABAAIAAAAAAAAAAAABAAMAAAAAAAAAAAABAAQAAAAAAAAAAAABAAUAAAAAAAAAAAACAAIAAAAAAAAAAAACAAQAAAAAAAAAAAACAAUAAAAAAAAAAAADAAIAAAAAAAAAAAADAAQAAAAAAAAAAAADAAUAAAAAAAAAAAAEAAUAAAAAAAAAAAAFAAUAAAAAAAAAAAA=")
+tile_set = ExtResource("1_824ie")
 
-[node name="TallGrass" parent="." unique_id=528772848 instance=ExtResource("1_nyb65")]
-position = Vector2(240, 80)
-
-[node name="TallGrass2" parent="." unique_id=669729065 instance=ExtResource("1_nyb65")]
-position = Vector2(272, 80)
-
-[node name="TallGrass3" parent="." unique_id=1739300439 instance=ExtResource("1_nyb65")]
-position = Vector2(240, 112)
-
-[node name="TallGrass4" parent="." unique_id=1576276851 instance=ExtResource("1_nyb65")]
-position = Vector2(272, 112)
-
-[node name="Wall" type="StaticBody2D" parent="." unique_id=1929286365]
-position = Vector2(512, 192)
-
-[node name="ColorRect" type="ColorRect" parent="Wall" unique_id=1705669201]
-offset_left = -32.0
-offset_top = -96.0
-offset_right = 32.0
-offset_bottom = 96.0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Wall" unique_id=1045009289]
-shape = SubResource("RectangleShape2D_v726c")
+[node name="Route301" type="TileMapLayer" parent="." unique_id=1738300155 groups=["grass"]]
+y_sort_enabled = true
+position = Vector2(0, 4)
+tile_map_data = PackedByteArray("AAD8/wIAAgAAAAAAAAD9/wIAAgAAAAAAAAD+/wIAAgAAAAAAAAD+/wMAAgAAAAAAAAD//wMAAgAAAAAAAAD9/wMAAgAAAAAAAAD//wIAAgAAAAAAAAAAAAMAAgAAAAAAAAAAAAIAAgAAAAAAAAD+/wQAAgAAAAAAAAD9/wQAAgAAAAAAAAA=")
+tile_set = ExtResource("1_824ie")
+script = ExtResource("3_87uyu")
 
 [node name="StaticBody2D" parent="." unique_id=356561641 instance=ExtResource("5_omswd")]
 position = Vector2(336, 80)

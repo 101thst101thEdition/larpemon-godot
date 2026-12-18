@@ -1,0 +1,111 @@
+[gd_resource type="TileSet" format=3 uid="uid://uss52cmdtin3"]
+
+[ext_resource type="Texture2D" uid="uid://dmlqof0u7cxxc" path="res://assets/ground/Grass.png" id="1_65f4o"]
+[ext_resource type="Texture2D" uid="uid://c5g1lfl4w8f1s" path="res://assets/ground/Dirt Path.png" id="2_2xrh0"]
+[ext_resource type="Texture2D" uid="uid://dfg5jhnrkq6x3" path="res://assets/ground/Tall Grass.png" id="3_mv33i"]
+[ext_resource type="Texture2D" uid="uid://coiiygdusrq7n" path="res://assets/ground/Sand.png" id="4_16xfy"]
+[ext_resource type="Texture2D" uid="uid://cdmqgv5rbci71" path="res://assets/ground/Concrete Path.png" id="5_0fcs1"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_pbfsw"]
+texture = ExtResource("1_65f4o")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ip8he"]
+texture = ExtResource("2_2xrh0")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+4:0/0 = 0
+5:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+4:1/0 = 0
+5:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+4:2/0 = 0
+5:2/0 = 0
+0:3/0 = 0
+1:3/0 = 0
+2:3/0 = 0
+3:3/0 = 0
+4:3/0 = 0
+5:3/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_eoybu"]
+texture = ExtResource("3_mv33i")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+0:0/0/y_sort_origin = 8
+1:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_bvnma"]
+texture = ExtResource("4_16xfy")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+4:0/0 = 0
+5:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+4:1/0 = 0
+5:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+4:2/0 = 0
+5:2/0 = 0
+0:3/0 = 0
+1:3/0 = 0
+2:3/0 = 0
+3:3/0 = 0
+4:3/0 = 0
+5:3/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_qiab2"]
+texture = ExtResource("5_0fcs1")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+4:0/0 = 0
+5:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+4:1/0 = 0
+5:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+4:2/0 = 0
+5:2/0 = 0
+0:3/0 = 0
+1:3/0 = 0
+2:3/0 = 0
+3:3/0 = 0
+4:3/0 = 0
+5:3/0 = 0
+
+[resource]
+tile_size = Vector2i(32, 32)
+sources/0 = SubResource("TileSetAtlasSource_pbfsw")
+sources/1 = SubResource("TileSetAtlasSource_ip8he")
+sources/2 = SubResource("TileSetAtlasSource_eoybu")
+sources/3 = SubResource("TileSetAtlasSource_bvnma")
+sources/4 = SubResource("TileSetAtlasSource_qiab2")
